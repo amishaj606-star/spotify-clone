@@ -1,0 +1,23 @@
+{
+  "name": "spotify-clone-music-player",
+  "version": "1.0.0",
+  "description": "A Spotify-like music player built with HTML, CSS, and vanilla JavaScript",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": [
+    "music-player",
+    "spotify-clone",
+    "html",
+    "css",
+    "javascript",
+    "audio"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

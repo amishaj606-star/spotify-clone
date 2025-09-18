@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone - Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="home">
+            <ul>
+              <li class="image"><img style="object-fit: cover;
+    object-position: left;" src="images/logo.svg" alt="logo" height="50px" width="50px"></li> 
+                <li class="image"><img src="images/home.svg" width="30px" alt="home"></li>
+            </ul>
+            <div class="search">
+                <img class="image1" src="images/search.svg" alt="search" width="25px" height="25px">
+                <input class="input" type="search" placeholder="What do you want to play?" aria-label="Search for music">
+                <div class="line"></div>
+                <img class="image1" height="30px" src="images/browse.svg" alt="browse">
+            </div>
+        </div>
+        <div class="info">
+            <ul>
+                <li>Premium</li>
+                <li>Support</li>
+                <li>Download</li>
+                <li>
+                    <div class="line"></div>
+                </li>
+                <li class="inv" style="margin-top: 2px; margin-left: 40px;"><img src="images/download2.jpg" alt="Download app"
+                        height="30px"></li>
+            </ul>
+            <ul class="ul1">
+                <li style="margin-left: 4px;margin-top: 8px;">InstallApp</li>
+                <li style="margin-left: 16px;margin-top: 8px;">Sign up</li>
+                <button class="button" style="margin-left:2px;">Log in</button>
+            </ul>
+        </div>
+       
+    </div>
+    <div class="app-container">
+        <!-- Left Sidebar - Albums Panel -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div style="font-size: 25px; font-weight: bold;">Your Library</div>
+                <div class="inv"><img src="images/plus.png" alt="plus sign" height="15px"></div>
+            </div>
+            <div class="albums-container">
+                <div class="albums-list" id="albumsList">
+                    <!-- Albums will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section - Library & Player -->
+        <div class="main-content">
+           
+            <!-- Library Section -->
+            <div class="library-section">
+                <div class="library-header">
+                    <h2 id="currentAlbumTitle">Select an album to view songs</h2>
+                </div>
+                <div class="songs-list" id="songsList">
+                    <!-- Songs will be dynamically loaded here -->
+                    <div class="no-songs-message">No songs available. Please configure your music files.</div>
+                </div>
+            </div>
+
+            <div class="line2"></div>
+            <div class="cookies">
+                <ul style="padding-top: 50px;">
+                    <li><a href="https://www.spotify.com/jp/legal/" target="_blank">Legal</a></li>
+                    <li><a href="https://www.spotify.com/jp/privacy/" target="_blank">Safety&PrivacyCenter</a></li>
+                    <li><a href="https://www.spotify.com/jp/legal/privacy-policy/" target="_blank">PrivacyPolicy</a>
+                    </li>
+                    <li><a href="https://www.spotify.com/jp/legal/cookies-policy/" target="_blank">Cookies</a></li>
+                </ul>
+                <ul style="padding-top: 10px;">
+                    <li><a href="https://www.spotify.com/jp/legal/privacy-policy/#s3" target="_blank">AboutAds</a></li>
+                    <li><a href="https://www.spotify.com/jp/accessibility/" target="_blank">Accessibility</a></li>
+                </ul>
+                <div class="cookietext"
+                    style="margin: 15px;display: inline-block; font-size: 13px; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; cursor: pointer; ">
+                    Cookies</div>
+                <button class="lang" style="cursor: pointer;"><img class="image" src="images/lang.webp" height="15px"
+                        style="margin-top:3px;">English</button>
+            </div>
+        </div>
+
+            <!-- Audio Player Controls -->
+            <div class="player-controls">
+                <div class="player-info">
+                    <div class="song-artwork" id="songArtwork">
+                        <div class="default-artwork">🎵</div>
+                    </div>
+                    <div class="song-details">
+                        <div class="song-title" id="songTitle">No song selected</div>
+                        <div class="song-artist" id="songArtist">Select a song to play</div>
+                    </div>
+                </div>
+
+                <div class="player-center">
+                    <div class="player-buttons">
+                        <button class="control-btn" id="prevBtn">⏮</button>
+                        <button class="control-btn play-pause-btn" id="playPauseBtn">▶</button>
+                        <button class="control-btn" id="nextBtn">⏭</button>
+                    </div>
+                    <div class="progress-container">
+                        <span class="time" id="currentTime">0:00</span>
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                            <input type="range" class="progress-slider" id="progressSlider" min="0" max="100" value="0">
+                        </div>
+                        <span class="time" id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <div class="player-right">
+                    <div class="volume-container">
+                        <span class="volume-icon">🔊</span>
+                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                    </div>
+                </div>
+
+                <!-- Hidden Audio Element -->
+                <audio id="audioPlayer" preload="metadata"></audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration Instructions Modal -->
+    <div class="modal" id="configModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Configuration Required</h2>
+                <button class="close-btn" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Since browsers cannot read local directories directly, you need to manually configure your music files in the JavaScript code.</p>
+                
+                <div class="config-section">
+                    <h3>📝 How to Configure:</h3>
+                    <ol>
+                        <li>Open <code>script.js</code> in a text editor</li>
+                        <li>Find the <code>MUSIC_LIBRARY</code> object</li>
+                        <li>Add your albums and songs following this format:</li>
+                    </ol>
+                    
+                    <div class="code-example">
+                        <h4>Example Configuration:</h4>
+                        <pre><code>const MUSIC_LIBRARY = {
+    "Artist Name": {
+        cover: "path/to/cover.jpg", // Optional
+        songs: [
+            {
+                title: "Song Title",
+                file: "path/to/song.mp3",
+                duration: "3:45"
+            }
+        ]
+    }
+};</code></pre>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>📁 File Paths:</h3>
+                    <p>Use relative paths from your HTML file location:</p>
+                    <ul>
+                        <li><code>./songs/artist/song.mp3</code> - if songs folder is in same directory</li>
+                        <li><code>../music/artist/song.mp3</code> - if music folder is in parent directory</li>
+                        <li><code>file:///C:/Users/YourName/Music/song.mp3</code> - absolute path (less reliable)</li>
+                    </ul>
+                </div>
+
+                <div class="config-section">
+                    <h3>🚀 Running the Player:</h3>
+                    <p>After configuring, you can run the player in several ways:</p>
+                    <ul>
+                        <li><strong>Double-click</strong> index.html to open in browser</li>
+                        <li><strong>Drag and drop</strong> index.html into your browser</li>
+                        <li><strong>Right-click</strong> index.html → "Open with" → your browser</li>
+                    </ul>
+                </div>
+
+                <div class="config-section">
+                    <h3>⚠️ Important Notes:</h3>
+                    <ul>
+                        <li>Some browsers block local file access for security reasons</li>
+                        <li>Chrome may require the <code>--allow-file-access-from-files</code> flag</li>
+                        <li>For best results, use Firefox or Safari</li>
+                        <li>Consider using a simple HTTP server for better compatibility</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
